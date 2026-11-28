@@ -1,0 +1,14 @@
+{
+  "name": "koel",
+  "private": true,
+  "type": "module",
+  "description": "Frontend of the Koel kids shoes listing",
+  "scripts": {
+    "build": "node frontend/build.js",
+    "test": "node --test frontend/",
+    "dev": "node frontend/build.js && node frontend/serve.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

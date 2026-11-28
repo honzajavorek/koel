@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Koel pro děti – boty na jednom místě</title>
+  <meta name="description" content="Dětské barefoot boty Koel a Koel4Kids z Bosonožky a z druhé ruky z Vinted na jednom místě. Filtrování podle velikosti, typu, sezóny, materiálu a barvy.">
+  <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b1a18" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-title" content="Koel">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E👟%3C/text%3E%3C/svg%3E">
+  <style>/* STYLE */</style>
+</head>
+<body>
+  <a class="skip-link" id="skip-link" href="#results">Přeskočit na obsah</a>
+
+  <header class="site-header">
+    <h1><a id="home-link" class="home-link" href="./">Koel pro děti <span aria-hidden="true">👟</span></a></h1>
+    <p>Barefoot boty Koel a Koel4Kids na jednom místě – nové z&nbsp;Bosonožky a&nbsp;z&nbsp;druhé ruky z&nbsp;Vinted.</p>
+  </header>
+
+  <div id="notices" class="notices"></div>
+
+  <main id="home" class="home" hidden>
+    <div class="home-intro">
+      <h2 id="home-heading" tabindex="-1">Jaké boty hledáš?</h2>
+      <label class="field field-size home-size">
+        <span class="field-label">Velikost</span>
+        <select id="home-size">
+          <option value="">Všechny</option>
+        </select>
+      </label>
+    </div>
+    <ul id="type-tiles" class="type-tiles" aria-labelledby="home-heading"></ul>
+    <p class="home-all"><a id="all-link" class="button" href="#vse">Všechny boty</a></p>
+  </main>
+
+  <div id="listing" hidden>
+  <div class="toolbar" role="search" aria-label="Výběr bot">
+    <div class="toolbar-inner">
+      <label class="field field-size">
+        <span class="field-label">Velikost</span>
+        <select id="size">
+          <option value="">Všechny</option>
+        </select>
+      </label>
+      <button type="button" id="open-filters" class="button button-filters" aria-haspopup="dialog" aria-controls="filters">
+        Filtry <span id="filter-count" class="count-badge" hidden></span>
+      </button>
+    </div>
+  </div>
+
+  <main>
+    <div class="listing-heading-row">
+      <a id="back-link" class="back-link" href="./"><span aria-hidden="true">‹</span> Typy bot</a>
+      <h2 id="listing-heading" class="listing-heading" tabindex="-1"></h2>
+    </div>
+    <div class="summary-row">
+      <p id="summary" class="summary" role="status" aria-live="polite"></p>
+      <ul id="active-filters" class="active-filters" aria-label="Aktivní filtry"></ul>
+    </div>
+    <div id="results" class="results-sections" tabindex="-1">
+      <section id="section-shop" class="results-section" aria-labelledby="heading-shop" hidden>
+        <h3 id="heading-shop" class="section-heading">Nové z Bosonožky <span class="section-count"></span></h3>
+        <p class="section-note">Seřazeno od nejlevnějších.</p>
+        <ul class="results"></ul>
+      </section>
+      <section id="section-used" class="results-section" aria-labelledby="heading-used" hidden>
+        <h3 id="heading-used" class="section-heading">Z druhé ruky na Vinted <span class="section-count"></span></h3>
+        <p class="section-note">Seřazeno podle stavu od nejlepšího, v rámci stavu od nejlevnějších.</p>
+        <ul class="results"></ul>
+        <div class="more-row">
+          <button type="button" id="more" class="button" hidden>Zobrazit další</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  </div>
+
+  <dialog id="filters" class="sheet filters" aria-labelledby="filters-heading">
+    <form method="dialog" class="filters-form">
+      <header class="filters-header">
+        <h2 id="filters-heading">Filtry</h2>
+        <button type="submit" class="button button-icon" aria-label="Zavřít filtry">✕</button>
+      </header>
+      <div id="filter-groups" class="filters-body"></div>
+      <footer class="filters-footer">
+        <button type="button" id="clear-filters" class="button button-secondary">Zrušit filtry</button>
+        <button type="submit" id="show-results" class="button button-primary">Zobrazit</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="product" class="sheet" aria-labelledby="product-heading">
+    <form method="dialog" class="filters-form">
+      <header class="filters-header">
+        <h2 id="product-heading"></h2>
+        <button type="submit" class="button button-icon" aria-label="Zavřít">✕</button>
+      </header>
+      <div class="filters-body">
+        <p id="product-summary" class="product-summary"></p>
+        <ul id="offers" class="offers"></ul>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="viewer" class="viewer">
+    <div class="viewer-bar">
+      <p id="viewer-counter" class="viewer-counter" aria-live="polite"></p>
+      <button type="button" id="viewer-close" class="viewer-button" aria-label="Zavřít fotky">✕</button>
+    </div>
+    <ul id="viewer-slides" class="viewer-slides"></ul>
+    <button type="button" id="viewer-prev" class="viewer-button viewer-nav viewer-prev" aria-label="Předchozí varianta">‹</button>
+    <button type="button" id="viewer-next" class="viewer-button viewer-nav viewer-next" aria-label="Další varianta">›</button>
+  </dialog>
+
+  <footer class="site-footer">
+    <p id="updated"></p>
+    <p>Data pocházejí z <a href="https://www.bosonozka.cz/koel4kids/">bosonozka.cz</a> a <a href="https://www.vinted.cz/">vinted.cz</a> a obnovují se každou noc. Ceny z Vinted jsou včetně poplatku za ochranu kupujícího, bez poštovného. Typ, sezóna, materiál a barva u bot z druhé ruky se odhadují z kategorie a názvu inzerátu, takže nemusí sedět vždy.</p>
+    <p>Neoficiální osobní projekt, nijak nesouvisí se značkou Koel ani s uvedenými obchody.</p>
+  </footer>
+
+  <template id="tile-template">
+    <li class="tile">
+      <a class="tile-link">
+        <div class="tile-photo"><img alt="" decoding="async" width="310" height="310"></div>
+        <span class="tile-name"></span>
+        <span class="tile-count"></span>
+      </a>
+    </li>
+  </template>
+
+  <template id="card-template">
+    <li class="card">
+      <div class="card-photo">
+        <img alt="" loading="lazy" decoding="async" width="310" height="310">
+      </div>
+      <div class="card-tools">
+        <button type="button" class="card-tool card-variants" aria-haspopup="dialog" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>
+          <span class="card-variants-count"></span>
+        </button>
+        <a class="card-tool card-open" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+        </a>
+      </div>
+      <div class="card-body">
+        <h4 class="card-title"></h4>
+        <p class="card-price"></p>
+        <p class="card-meta"></p>
+        <div class="card-colors" aria-hidden="true"></div>
+        <div class="card-sizes"></div>
+      </div>
+    </li>
+  </template>
+
+  <template id="slide-template">
+    <li class="slide">
+      <figure class="slide-figure">
+        <div class="slide-photo"><img alt="" loading="lazy" decoding="async"></div>
+        <figcaption class="slide-caption">
+          <p class="slide-price"></p>
+          <p class="slide-title"></p>
+          <p class="slide-meta"></p>
+          <div class="slide-sizes"></div>
+          <a class="slide-link" target="_blank" rel="noopener"></a>
+        </figcaption>
+      </figure>
+    </li>
+  </template>
+
+  <template id="offer-template">
+    <li>
+      <a class="offer" target="_blank" rel="noopener">
+        <span class="offer-photo"><img alt="" loading="lazy" decoding="async" width="96" height="96"></span>
+        <div class="offer-body">
+          <span class="offer-price"></span>
+          <span class="offer-title"></span>
+          <span class="offer-meta"></span>
+          <div class="offer-sizes"></div>
+        </div>
+      </a>
+    </li>
+  </template>
+
+  <script id="data" type="application/json">/* DATA */</script>
+  <script>/* SCRIPT */</script>
+</body>
+</html>

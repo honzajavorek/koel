@@ -1,0 +1,33 @@
+[project]
+name = "koel"
+version = "0.1.0"
+description = "Koel shoes for kids from multiple sources on a single page"
+readme = "README.md"
+authors = [
+    { name = "Honza Javorek", email = "mail@honzajavorek.cz" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "httpx2>=2.16.2",
+    "selectolax>=1.0.2",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[project.scripts]
+koel = "koel.cli:main"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]  # long lines are left to the formatter
