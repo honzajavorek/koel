@@ -1,5 +1,6 @@
 // Builds a single self-contained HTML file: bundled JS, CSS and the scraped data inlined.
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+// Next to it go the files a page can't inline: the web app manifest and the home screen icons.
+import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -24,6 +25,9 @@ const html = template
   .replace("/* DATA */", () => inline(data).replaceAll("<", "\\u003c"))
   .replace("/* SCRIPT */", () => inline(script.outputFiles[0].text));
 
-await mkdir(dirname(outPath), { recursive: true });
+const outDir = dirname(outPath);
+await mkdir(outDir, { recursive: true });
 await writeFile(outPath, html);
+await cp(join(root, "frontend", "manifest.webmanifest"), join(outDir, "manifest.webmanifest"));
+await cp(join(root, "frontend", "icons"), join(outDir, "icons"), { recursive: true });
 console.log(`${outPath}: ${(Buffer.byteLength(html) / 1024).toFixed(0)} kB`);

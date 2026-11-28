@@ -9,6 +9,7 @@ import {
   hashToState,
   innerDimensions,
   isHome,
+  listingState,
   listingHash,
   typeTiles,
   priceFor,
@@ -322,4 +323,17 @@ test("a model in the second-hand section ranks by its best second-hand offer", (
   const other = { id: "v:c", name: null, offers: [used("v:c", 600, "Velmi dobrý")] };
   const { used: section } = splitSections([other, model], emptyState());
   assert.deepEqual(ids(section), ["v:c", "model:y"]); // both very good: 600 before 650
+});
+
+
+// --- remembered size ---------------------------------------------------------------
+
+test("listing without a size in the URL uses the remembered size", () => {
+  assert.deepEqual(listingState("#typ=Tenisky", "26"), state({ size: "26", types: new Set(["Tenisky"]) }));
+  assert.deepEqual(listingState("#vse", "26"), state({ size: "26" }));
+});
+
+test("a size in the URL wins over the remembered one, and no remembered size means all sizes", () => {
+  assert.deepEqual(listingState("#velikost=30&typ=Tenisky", "26"), state({ size: "30", types: new Set(["Tenisky"]) }));
+  assert.deepEqual(listingState("#typ=Tenisky", null), state({ types: new Set(["Tenisky"]) }));
 });

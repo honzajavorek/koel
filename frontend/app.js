@@ -4,9 +4,9 @@ import {
   emptyState,
   facetCounts,
   filterProducts,
-  hashToState,
   innerDimensions,
   isHome,
+  listingState,
   listingHash,
   priceFor,
   sizesOf,
@@ -425,7 +425,6 @@ function renderCard(product, kind) {
     fillSizes(sizes, [single], sizesText(single));
   } else {
     price.textContent = `od ${formatPrice(sectionPrice(product, state.size, kind === "used"))}`;
-    meta.textContent = offerCountText(offers);
     fillSizes(sizes, offers, state.size ? `Velikost ${formatSize(state.size)}` : sizeRangeText(offers));
   }
   if (!meta.textContent) meta.remove();
@@ -436,7 +435,8 @@ function renderCard(product, kind) {
   action.className = "card-action";
   action.textContent = name;
   action.setAttribute("aria-haspopup", "dialog");
-  const details = [name, price.textContent, single ? offerMeta(single) : meta.textContent].filter(Boolean).join(", ");
+  // the number of variants is on the icon only, so the label keeps it for screen readers
+  const details = [name, price.textContent, single ? offerMeta(single) : offerCountText(offers)].filter(Boolean).join(", ");
   action.setAttribute("aria-label", `${details}, ${single ? "zvětšit fotku" : "fotky všech variant"}`);
   action.addEventListener("click", () => openViewer(product, cover, action));
   node.querySelector(".card-title").append(action);
@@ -639,7 +639,9 @@ function route({ focus = false } = {}) {
     document.title = TITLE;
     renderHome();
   } else {
-    state = hashToState(location.hash);
+    // a link without a size (a bookmark, a shared link) gets the size remembered from earlier visits
+    state = listingState(location.hash, storedSize());
+    if (listingHash(state) !== location.hash) history.replaceState(null, "", listingHash(state));
     update();
   }
   if (focus) {

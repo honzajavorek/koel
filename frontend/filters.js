@@ -218,3 +218,10 @@ export function splitSections(products, state) {
     used: ranked(true, (offer) => usedRank(offer, state.size)),
   };
 }
+
+/** Listing state from the URL, with the size remembered from earlier visits when the URL has none. */
+export function listingState(hash, rememberedSize) {
+  const state = hashToState(hash);
+  if (!state.size && rememberedSize) state.size = rememberedSize;
+  return state;
+}

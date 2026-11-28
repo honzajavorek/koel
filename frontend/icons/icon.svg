@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- full-bleed background: iOS rounds the corners itself -->
+  <rect width="512" height="512" fill="#2f6b4f"/>
+  <!-- a kids' barefoot shoe: wide toe box, two velcro straps, gum sole -->
+  <g transform="translate(0 -22)">
+  <path d="M84 344 C80 300 84 250 92 206 C96 186 110 176 130 178 L176 182 C196 212 226 230 262 232 C320 234 372 246 410 274 C440 296 452 320 446 344 Z" fill="#f6f1e7"/>
+  <path d="M176 182 C196 212 226 230 262 232" fill="none" stroke="#d9cdb8" stroke-width="10" stroke-linecap="round"/>
+  <rect x="200" y="226" width="150" height="34" rx="17" transform="rotate(-14 275 243)" fill="#c95f4a"/>
+  <rect x="232" y="274" width="150" height="34" rx="17" transform="rotate(-14 307 291)" fill="#c95f4a"/>
+  <rect x="70" y="336" width="390" height="44" rx="22" fill="#c98a4b"/>
+  <path d="M96 358 H434" stroke="#a96d33" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 16"/>
+  </g>
+</svg>

@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "17 2 * * *" # every night, 3:17 CET
   workflow_dispatch:
+    inputs:
+      refresh:
+        description: Download shoes again even if today's data is already cached
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -37,8 +42,39 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: astral-sh/setup-uv@v7
+
+      # Shoes are downloaded at most once a day (UTC). The nightly run downloads them, other runs
+      # that day (pushes) reuse the cached data and only rebuild and deploy the page.
+      - name: Today's date
+        id: date
+        run: echo "today=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - name: Restore today's shoes
+        id: cache
+        if: ${{ !inputs.refresh }}
+        uses: actions/cache/restore@v4
+        with:
+          path: build/shoes.json
+          key: shoes-${{ steps.date.outputs.today }}
       - name: Download shoes
+        if: steps.cache.outputs.cache-hit != 'true'
         run: uv run koel --output build/shoes.json
+      - name: Check all sources downloaded
+        id: complete
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          if jq -e '[.sources[].ok] | all' build/shoes.json > /dev/null; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Some source failed, publishing anyway but not caching, so the next run downloads again"
+          fi
+      - name: Cache today's shoes
+        # an incomplete download is not cached, so the next run tries again
+        if: steps.complete.outputs.ok == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: build/shoes.json
+          key: shoes-${{ steps.date.outputs.today }}
+
       - uses: actions/setup-node@v5
         with:
           node-version: lts/*
