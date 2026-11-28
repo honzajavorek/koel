@@ -97,7 +97,18 @@ a {
 }
 
 .home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   text-decoration: none;
+}
+
+/* the home screen icon, rounded like iOS shows it */
+.logo {
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 22%;
+  flex: none;
 }
 
 [tabindex="-1"]:focus {
